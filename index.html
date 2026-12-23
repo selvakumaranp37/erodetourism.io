@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ta" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ஈரோடு சுற்றுலா மற்றும் உணவு வழிகாட்டி | Erode Tourism & Food Guide</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Tamil for crisp Tamil typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Tamil"', 'sans-serif'],
+                    },
+                    colors: {
+                        turmeric: {
+                            50: '#fffdf0',
+                            100: '#fef8c7',
+                            400: '#f5b700',
+                            500: '#e09f00',
+                            600: '#c27e00',
+                        },
+                        kongu: {
+                            50: '#f2f9f5',
+                            100: '#e1f2e7',
+                            700: '#1f5e3e',
+                            800: '#184a31',
+                            900: '#113624',
+                        },
+                        cream: '#fdfbf7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #1f2937;
+            font-family: 'Noto Sans Tamil', sans-serif;
+        }
+        /* Subtle card hover animation */
+        .place-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .place-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(24, 74, 49, 0.12), 0 10px 10px -5px rgba(24, 74, 49, 0.06);
+        }
+        /* Filter button active state */
+        .filter-btn.active {
+            background-color: #184a31;
+            color: #fef8c7;
+            border-color: #184a31;
+            box-shadow: 0 4px 12px rgba(24, 74, 49, 0.25);
+        }
+        /* Hero gradient overlay */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(17, 54, 36, 0.92) 0%, rgba(24, 74, 49, 0.85) 55%, rgba(194, 126, 0, 0.82) 100%),
+                        url('https://placehold.co/1600x900/184a31/fef8c7?text=Erode+Landscape') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-turmeric-400 selection:text-kongu-900">
+
+    <!-- 1. Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-kongu-900/95 backdrop-blur-md text-white shadow-lg border-b border-turmeric-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-turmeric-400 text-kongu-900 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-wide text-turmeric-100 block leading-tight">ஈரோடு வழிகாட்டி</span>
+                        <span class="text-xs text-turmeric-400 font-medium tracking-wider uppercase">Turmeric City Guide</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="#places" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-kongu-800 hover:text-turmeric-400 transition">இடங்கள்</a>
+                    <a href="#food" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-kongu-800 hover:text-turmeric-400 transition">உணவுகள்</a>
+                    <a href="#travel" class="px-4 py-2 rounded-full text-sm font-medium hover:bg-kongu-800 hover:text-turmeric-400 transition">பயணத் தகவல்</a>
+                    <a href="#travel" class="ml-2 px-5 py-2.5 rounded-full bg-turmeric-400 text-kongu-900 font-bold text-sm hover:bg-turmeric-500 transition shadow-md">
+                        <i class="fa-solid fa-phone-volume mr-1.5"></i> அவசரம்: 112
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Menu" class="p-2.5 rounded-xl bg-kongu-800 text-turmeric-400 hover:bg-kongu-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-kongu-800 border-t border-kongu-700 px-4 pt-3 pb-5 space-y-2 shadow-inner">
+            <a href="#places" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-kongu-700 hover:text-turmeric-400">சுற்றுலா இடங்கள்</a>
+            <a href="#food" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-kongu-700 hover:text-turmeric-400">சிறப்பு உணவுகள்</a>
+            <a href="#travel" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-kongu-700 hover:text-turmeric-400">பயணத் தகவல் & எண்கள்</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Header Section -->
+    <header class="hero-bg relative text-white py-20 sm:py-28 lg:py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center space-x-2 bg-turmeric-400/20 border border-turmeric-400/50 backdrop-blur-sm text-turmeric-100 px-5 py-2 rounded-full text-sm font-semibold mb-6">
+                <i class="fa-solid fa-leaf text-turmeric-400"></i>
+                <span>கொங்கு மண்டலத்தின் இதயம் • மஞ்சள் மாநகரம்</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                ஈரோடு சுற்றுலா மற்றும் <br class="hidden sm:block">
+                <span class="text-turmeric-400">உணவு வழிகாட்டி</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-100 leading-relaxed mb-10 font-normal">
+                பசுமையான அணைகள், அமைதியான பறவைகள் சரணாலயம், பழமையான திருக்கோவில்கள் மற்றும் நாவில் நீர் ஊறவைக்கும் பள்ளிபாளையம் சிக்கன் வரை — ஈரோட்டின் அனைத்துச் சிறப்புகளையும் ஒரே இடத்தில் அறிந்துகொள்ளுங்கள்!
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#places" class="w-full sm:w-auto px-8 py-4 rounded-full bg-turmeric-400 text-kongu-900 font-bold text-base hover:bg-turmeric-500 transition shadow-xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>சுற்றுலா இடங்களைக் காண்க</span>
+                </a>
+                <a href="#food" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>சிறப்பு உணவுகள்</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Tourist Places Section with Interactive Filter -->
+    <section id="places" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-turmeric-600 font-bold tracking-wider uppercase text-sm">சுற்றுலா தலங்கள்</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-kongu-900 mt-2 mb-4">சுற்றிப் பார்க்க வேண்டிய இடங்கள்</h2>
+            <p class="text-gray-600 text-base sm:text-lg">
+                குடும்பத்துடன் மற்றும் நண்பர்களுடன் மகிழ்ச்சியாகச் சென்று வரக்கூடிய ஈரோட்டின் முக்கிய இயற்கை மற்றும் ஆன்மீகத் தலங்கள்.
+            </p>
+        </div>
+
+        <!-- Interactive Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filter places">
+            <button data-filter="all" class="filter-btn active px-6 py-2.5 rounded-full border-2 border-kongu-800 text-kongu-800 font-semibold text-sm sm:text-base transition cursor-pointer">
+                <i class="fa-solid fa-border-all mr-2"></i>அனைத்தும்
+            </button>
+            <button data-filter="nature" class="filter-btn px-6 py-2.5 rounded-full border-2 border-kongu-700/30 bg-white text-kongu-800 font-semibold text-sm sm:text-base hover:border-kongu-700 transition cursor-pointer">
+                <i class="fa-solid fa-water mr-2 text-kongu-700"></i>இயற்கை & அணைகள்
+            </button>
+            <button data-filter="temple" class="filter-btn px-6 py-2.5 rounded-full border-2 border-kongu-700/30 bg-white text-kongu-800 font-semibold text-sm sm:text-base hover:border-kongu-700 transition cursor-pointer">
+                <i class="fa-solid fa-gopuram mr-2 text-turmeric-600"></i>கோவில்கள்
+            </button>
+        </div>
+
+        <!-- Places Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="places-grid">
+            
+            <!-- Card 1: Kodiveri Falls -->
+            <article class="place-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-category="nature">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://placehold.co/600x400/1f5e3e/fef8c7?text=Kodiveri+Falls" 
+                         alt="கொடிவேரி அருவி" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/1f5e3e/ffffff?text=Kodiveri'">
+                    <span class="absolute top-4 left-4 bg-kongu-800/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-water mr-1 text-turmeric-400"></i> இயற்கை & அருவி
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-kongu-900 mb-1">கொடிவேரி அருவி</h3>
+                    <p class="text-xs text-gray-500 font-medium mb-3">(Kodiveri Falls)</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                        பவானி ஆற்றின் குறுக்கே கட்டப்பட்ட அழகிய தடுப்பணை. பாதுகாப்பான குளியல், பரிசல் சவாரி மற்றும் இங்கு கிடைக்கும் சுடச்சுட மீன் வறுவல் குடும்ப சுற்றுலாவிற்கு மிகவும் ஏற்றது.
+                    </p>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                        <span class="font-semibold text-kongu-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-turmeric-600"></i> ஈரோட்டில் இருந்து ~47 கி.மீ
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: Bhavanisagar Dam -->
+            <article class="place-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-category="nature">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://placehold.co/600x400/184a31/e09f00?text=Bhavanisagar+Dam" 
+                         alt="பவானிசாகர் அணை" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/184a31/ffffff?text=Bhavanisagar'">
+                    <span class="absolute top-4 left-4 bg-kongu-800/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-water mr-1 text-turmeric-400"></i> அணை & பூங்கா
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-kongu-900 mb-1">பவானிசாகர் அணை</h3>
+                    <p class="text-xs text-gray-500 font-medium mb-3">(Bhavanisagar Dam)</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                        உலகின் மிகப்பெரிய மண் அணைகளில் ஒன்று. அணையின் கீழ்ப்பகுதியில் உள்ள பசுமையான பூங்கா, படகு இல்லம் மற்றும் மாலை நேர சூரிய அஸ்தமனக் காட்சி மனதைக் கவரும்.
+                    </p>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                        <span class="font-semibold text-kongu-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-turmeric-600"></i> ஈரோட்டில் இருந்து ~72 கி.மீ
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3: Vellode Bird Sanctuary -->
+            <article class="place-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-category="nature">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://placehold.co/600x400/2a754f/fef8c7?text=Vellode+Bird+Sanctuary" 
+                         alt="வெள்ளோடு பறவைகள் சரணாலயம்" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/2a754f/ffffff?text=Vellode'">
+                    <span class="absolute top-4 left-4 bg-kongu-800/90 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-dove mr-1 text-turmeric-400"></i> இயற்கை & பறவைகள்
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-kongu-900 mb-1">வெள்ளோடு பறவைகள் சரணாலயம்</h3>
+                    <p class="text-xs text-gray-500 font-medium mb-3">(Vellode Bird Sanctuary)</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                        நவம்பர் முதல் பிப்ரவரி வரை வெளிநாட்டுப் பறவைகள் ஆயிரக்கணக்கில் கூடும் அமைதியான ஏரிப் பகுதி. இயற்கை ஆர்வலர்களுக்கும் புகைப்படக் கலைஞர்களுக்கும் சிறந்த இடம்.
+                    </p>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                        <span class="font-semibold text-kongu-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-turmeric-600"></i> ஈரோட்டில் இருந்து ~15 கி.மீ
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4: Chennimalai Murugan Temple -->
+            <article class="place-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-category="temple">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://placehold.co/600x400/c27e00/fffdf0?text=Chennimalai+Temple" 
+                         alt="சென்னிமலை முருகன் கோவில்" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/c27e00/ffffff?text=Chennimalai'">
+                    <span class="absolute top-4 left-4 bg-turmeric-600/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-gopuram mr-1"></i> ஆன்மீகத் தலம்
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-kongu-900 mb-1">சென்னிமலை முருகன் கோவில்</h3>
+                    <p class="text-xs text-gray-500 font-medium mb-3">(Chennimalai Murugan Temple)</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                        பழமையான மலைக்கோவில்; 1320 படிகள் மற்றும் மலை உச்சிக்குச் செல்லும் வாகன வசதி உண்டு. கந்த சஷ்டி கவசம் அரங்கேறிய புகழ்பெற்ற திருத்தலம்.
+                    </p>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                        <span class="font-semibold text-kongu-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-turmeric-600"></i> ஈரோட்டில் இருந்து ~30 கி.மீ
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5: Bannari Amman Temple -->
+            <article class="place-card bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 flex flex-col" data-category="temple">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://placehold.co/600x400/a86b00/fef8c7?text=Bannari+Amman+Temple" 
+                         alt="பண்ணாரி அம்மன் கோவில்" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/a86b00/ffffff?text=Bannari+Amman'">
+                    <span class="absolute top-4 left-4 bg-turmeric-600/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-gopuram mr-1"></i> ஆன்மீகத் தலம்
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="text-xl font-bold text-kongu-900 mb-1">பண்ணாரி அம்மன் கோவில்</h3>
+                    <p class="text-xs text-gray-500 font-medium mb-3">(Bannari Amman Temple)</p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                        சத்தியமங்கலம் வனப்பகுதி அடிவாரத்தில் அமைந்துள்ள மிகவும் சக்திவாய்ந்த அம்மன் திருக்கோவில். பங்குனி மாதக் குண்டம் திருவிழாவிற்கு லட்சக்கணக்கான பக்தர்கள் வருவார்கள்.
+                    </p>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm">
+                        <span class="font-semibold text-kongu-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-turmeric-600"></i> ஈரோட்டில் இருந்து ~75 கி.மீ
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 4. Famous Foods Section -->
+    <section id="food" class="py-16 sm:py-24 bg-kongu-900 text-white relative overflow-hidden">
+        <!-- Decorative subtle circles -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-turmeric-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-kongu-700/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-turmeric-400 font-bold tracking-wider uppercase text-sm">கொங்கு விருந்து</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">ஈரோட்டின் சிறப்பு உணவுகள்</h2>
+                <p class="text-gray-300 text-base sm:text-lg">
+                    மசாலா மணமும், பாரம்பரிய ருசியும் கலந்த ஈரோட்டின் சுவையான உணவு வகைகளைச் சுவைக்காமல் உங்கள் பயணம் முழுமையடையாது!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Food 1 -->
+                <div class="bg-kongu-800/80 border border-kongu-700 rounded-3xl p-6 hover:border-turmeric-400/60 transition flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-turmeric-400/20 text-turmeric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-turmeric-100 mb-1">பள்ளிபாளையம் சிக்கன்</h3>
+                    <p class="text-xs text-turmeric-400 mb-3">(Pallipalayam Chicken)</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        சின்ன வெங்காயம், காய்ந்த மிளகாய், மஞ்சள் மற்றும் தேங்காய்ப் பல்லுடன் குறைந்த எண்ணெயில் சமைக்கப்படும் ஈரோட்டின் உலகப் புகழ்பெற்ற உணவு.
+                    </p>
+                </div>
+
+                <!-- Food 2 -->
+                <div class="bg-kongu-800/80 border border-kongu-700 rounded-3xl p-6 hover:border-turmeric-400/60 transition flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-turmeric-400/20 text-turmeric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-turmeric-100 mb-1">நொங்கு பாயாசம்</h3>
+                    <p class="text-xs text-turmeric-400 mb-3">(Nungu Payasam)</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        வெயில் காலத்திற்கு இதமளிக்கும் குளிர்ச்சியான, இனிமையான நொங்கு மற்றும் தேங்காய்ப் பால் கலந்த கொங்கு மண்டலச் சிறப்புப் பானம்.
+                    </p>
+                </div>
+
+                <!-- Food 3 -->
+                <div class="bg-kongu-800/80 border border-kongu-700 rounded-3xl p-6 hover:border-turmeric-400/60 transition flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-turmeric-400/20 text-turmeric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-turmeric-100 mb-1">சுடச்சுட இட்லி & காரச் சட்னி</h3>
+                    <p class="text-xs text-turmeric-400 mb-3">(Hot Idli & Kara Chutney)</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        காலை மற்றும் இரவு வேளைகளில் ஈரோட்டின் பாரம்பரியக் கடைகளில் கிடைக்கும் பூ போன்ற இட்லியும், பூண்டு - மிளகாய் அரைத்த காரச் சட்னியும் அலாதிச் சுவை.
+                    </p>
+                </div>
+
+                <!-- Food 4 -->
+                <div class="bg-kongu-800/80 border border-kongu-700 rounded-3xl p-6 hover:border-turmeric-400/60 transition flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-turmeric-400/20 text-turmeric-400 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-turmeric-100 mb-1">ஈரோடு மஞ்சள் பால் & பலகாரங்கள்</h3>
+                    <p class="text-xs text-turmeric-400 mb-3">(Turmeric Milk & Snacks)</p>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        புவிசார் குறியீடு (GI Tag) பெற்ற ஈரோடு மஞ்சள் சேர்த்த சத்தான மஞ்சள் பால் மற்றும் மொறுமொறுப்பான கை முறுக்கு, தட்டை வடை செட்.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Travel Info Section -->
+    <section id="travel" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-turmeric-600 font-bold tracking-wider uppercase text-sm">வழிகாட்டி</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-kongu-900 mt-2 mb-4">பயணத் தகவல்</h2>
+            <p class="text-gray-600 text-base sm:text-lg">
+                ஈரோட்டிற்குப் பயணம் செய்யத் தேவையான முக்கிய விவரங்கள் மற்றும் அவசரத் தொடர்பு எண்கள்.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Best Time to Visit -->
+            <div class="bg-white rounded-3xl p-8 shadow-md border border-turmeric-100 flex flex-col items-start">
+                <div class="w-14 h-14 rounded-2xl bg-turmeric-100 text-turmeric-600 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3 class="text-xl font-bold text-kongu-900 mb-2">பயணம் செய்யச் சிறந்த காலம்</h3>
+                <p class="text-turmeric-600 font-bold text-lg mb-3">அக்டோபர் – மார்ச்</p>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    இந்தக் காலகட்டத்தில் வானிலை மிகவும் குளிர்ச்சியாகவும், இதமாகவும் இருக்கும். வெள்ளோடு பறவைகள் சரணாலயத்தில் வெளிநாட்டுப் பறவைகளைக் காணவும் இதுவே சரியான நேரம்.
+                </p>
+            </div>
+
+            <!-- Connectivity -->
+            <div class="bg-white rounded-3xl p-8 shadow-md border border-kongu-100 flex flex-col items-start">
+                <div class="w-14 h-14 rounded-2xl bg-kongu-100 text-kongu-800 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-train-subway"></i>
+                </div>
+                <h3 class="text-xl font-bold text-kongu-900 mb-2">போக்குவரத்து வசதிகள்</h3>
+                <ul class="text-gray-600 text-sm space-y-3 leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-train text-kongu-700 mt-1"></i>
+                        <span><strong>ரயில் நிலையம்:</strong> ஈரோடு சந்திப்பு (ED) சென்னை, பெங்களூரு, கோவை மற்றும் மதுரையுடன் நன்கு இணைக்கப்பட்டுள்ளது.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-bus text-kongu-700 mt-1"></i>
+                        <span><strong>பேருந்து நிலையம்:</strong> அனைத்து முக்கிய நகரங்களிலிருந்தும் 24 மணி நேரமும் பேருந்து வசதி உள்ளது.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Emergency Helplines -->
+            <div class="bg-gradient-to-br from-kongu-800 to-kongu-900 text-white rounded-3xl p-8 shadow-lg flex flex-col items-start">
+                <div class="w-14 h-14 rounded-2xl bg-turmeric-400 text-kongu-900 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-bold text-turmeric-100 mb-4">அவசர உதவி எண்கள்</h3>
+                <div class="w-full space-y-3">
+                    <a href="tel:112" class="flex items-center justify-between bg-white/10 hover:bg-white/20 px-4 py-3 rounded-xl transition">
+                        <span class="text-sm font-medium">ஒருங்கிணைந்த அவசர உதவி</span>
+                        <span class="text-lg font-extrabold text-turmeric-400">112</span>
+                    </a>
+                    <a href="tel:108" class="flex items-center justify-between bg-white/10 hover:bg-white/20 px-4 py-3 rounded-xl transition">
+                        <span class="text-sm font-medium">ஆம்புலன்ஸ் / மருத்துவ உதவி</span>
+                        <span class="text-lg font-extrabold text-turmeric-400">108</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-kongu-900 text-gray-300 border-t border-kongu-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-3">
+                <i class="fa-solid fa-leaf text-turmeric-400"></i>
+                <span class="font-bold text-lg text-white">ஈரோடு சுற்றுலா மற்றும் உணவு வழிகாட்டி</span>
+            </div>
+            <p class="text-sm text-gray-400 mb-2">
+                மஞ்சள் மாநகரம் • தமிழ்நாடு, இந்தியா
+            </p>
+            <p class="text-xs text-gray-500">
+                &copy; 2026 Erode Tourism & Food Guide. அன்புடன் வடிவமைக்கப்பட்டது.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Minimal JavaScript for Interactive Filter & Mobile Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Tourist places filter logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const placeCards = document.querySelectorAll('.place-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    placeCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
